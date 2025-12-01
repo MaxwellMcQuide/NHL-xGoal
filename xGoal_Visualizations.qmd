@@ -1,0 +1,279 @@
+---
+title: "xGoal Visualizations"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+library(ggthemes)
+library(ggimage)
+library(gt)
+library(gtExtras)
+
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4)
+```
+
+```{r}
+shots <- read_csv("Shots/shots_2025_with_xGoal.csv")
+NHL_Logos <- read_csv("NHL Logos.txt") %>%
+  select(team_abb, URL)
+
+shots <- shots %>%
+  mutate(shootingTeam = if_else(teamCode == homeTeamCode, 
+                                homeTeamCode, awayTeamCode),
+         goalieTeam = if_else(teamCode == awayTeamCode, 
+                                homeTeamCode, awayTeamCode)) %>%
+  select('shotID', 'game_id',
+                   'shootingTeam', 'shooterName','shooterPlayerId',
+                   'goalieTeam', 'goalieNameForShot', 'goalieIdForShot',
+                   'awayTeamCode', 'homeTeamCode', 'teamCode',
+                   'goal', 'event', 'xGoal')
+```
+
+```{r}
+off_games <- shots %>%
+  group_by(shootingTeam) %>%
+  summarise(games = n_distinct(game_id))
+
+team_off_summary <- shots %>%
+  group_by(shootingTeam) %>%
+  summarise(Goals = sum(goal),
+            xGoals = sum(xGoal)) %>%
+  left_join(off_games, by = 'shootingTeam') %>%
+  mutate(Goals = Goals / games,
+         xGoals = xGoals / games,
+         Difference = Goals - xGoals) %>%
+  left_join(NHL_Logos, by = c('shootingTeam' = 'team_abb'))
+
+team_off_plot <- team_off_summary %>%
+  ggplot(aes(x = xGoals, y = Goals, image = URL)) +
+  geom_image(size = .08) +
+  geom_abline(intercept = 0, slope = 1, linetype = 'dashed') +
+  labs(title = "NHL 2025 Team Offense Goals vs. xGoals",
+       caption = "Updated as of 12/1/2025",
+       x = "xGoals per Game",
+       y = 'Goals per Game') +
+  coord_cartesian(xlim = c(2.2, 4.2),
+                  ylim = c(2.2, 4.2)) +
+  theme_fivethirtyeight() +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = 'none',
+        axis.title = element_text())
+
+team_off_plot
+
+ggsave("team_off_plot.png", plot = team_off_plot, width = 6, height = 4)
+```
+
+```{r}
+team_off_summary_top <- team_off_summary %>%
+  arrange(desc(Difference)) %>%
+  mutate(Rank = rank(desc(Difference), ties.method = "first")) %>%
+  select(Rank, URL, Goals, xGoals, Difference) %>%
+  rename('Team' = 'URL') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c(Goals, xGoals, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Team Offense Goals vs. xGoals Differentials",
+             subtitle = "Top 10 teams as of 12/1/2025") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+team_off_summary_bottom <- team_off_summary %>%
+  arrange(Difference) %>%
+  mutate(Rank = rank(desc(Difference), ties.method = "first")) %>%
+  select(Rank, URL, Goals, xGoals, Difference) %>%
+  rename('Team' = 'URL') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c( Goals, xGoals, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Team Offense Goals vs. xGoals Differentials",
+             subtitle = "Bottom 10 teams as of 12/1/2025") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+team_off_summary_top
+team_off_summary_bottom
+
+gtsave(team_off_summary_top, filename = "team_off_summary_top.png")
+gtsave(team_off_summary_bottom, filename = "team_off_summary_bottom.png")
+```
+
+```{r}
+def_games <- shots %>%
+  group_by(goalieTeam) %>%
+  summarise(games = n_distinct(game_id))
+
+team_def_summary <- shots %>%
+  group_by(goalieTeam) %>%
+  summarise(Goals = sum(goal),
+            xGoals = sum(xGoal)) %>%
+  left_join(def_games, by = 'goalieTeam') %>%
+  mutate(Goals = Goals / games,
+         xGoals = xGoals / games,
+         Difference = Goals - xGoals) %>%
+  left_join(NHL_Logos, by = c('goalieTeam' = 'team_abb'))
+
+team_def_plot <- team_def_summary %>%
+  ggplot(aes(x = xGoals, y = Goals, image = URL)) +
+  geom_image(size = .08) +
+  geom_abline(intercept = 0, slope = 1, linetype = 'dashed') +
+  labs(title = "NHL 2025 Team Defense Goals vs. xGoals",
+       caption = "Updated as of 12/1/2025",
+       x = "xGoals Allowed per Game",
+       y = 'Goals Allowed per Game') +
+  coord_cartesian(xlim = c(2.5, 4),
+                  ylim = c(2, 4)) +
+  theme_fivethirtyeight() +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = 'none',
+        axis.title = element_text())
+
+team_def_plot
+
+ggsave("team_def_plot.png", plot = team_def_plot, width = 6, height = 4)
+```
+
+```{r}
+team_def_summary_top <- team_def_summary %>%
+  arrange(Difference) %>%
+  mutate(Rank = rank(Difference, ties.method = "first")) %>%
+  select(Rank, URL, Goals, xGoals, Difference) %>%
+  rename('Team' = 'URL',
+         'Goals Allowed' = 'Goals',
+         'xGoals Allowed' = 'xGoals') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c(`Goals Allowed`, `xGoals Allowed`, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Team Defense Goals vs. xGoals Differentials",
+             subtitle = "Bottom 10 teams as of 12/1/2025") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+team_def_summary_bottom <- team_def_summary %>%
+  arrange(desc(Difference)) %>%
+  mutate(Rank = rank(Difference, ties.method = "first")) %>%
+  select(Rank, URL, Goals, xGoals, Difference) %>%
+  rename('Team' = 'URL') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c(Goals, xGoals, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Team Defense Goals vs. xGoals Differentials",
+             subtitle = "Bottom 10 teams as of 12/1/2025") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+team_def_summary_top
+team_def_summary_bottom
+
+gtsave(team_def_summary_top, filename = "team_def_summary_top.png")
+gtsave(team_def_summary_bottom, filename = "team_def_summary_bottom.png")
+```
+
+```{r}
+shooter_games <- shots %>%
+  group_by(shooterPlayerId, shootingTeam) %>%
+  summarise(games = n_distinct(game_id),
+            shots = n())
+
+shooter_summary <- shots %>%
+  group_by(shooterName, shooterPlayerId, shootingTeam) %>%
+  summarise(Goals = sum(goal),
+            xGoals = sum(xGoal)) %>%
+  left_join(shooter_games, by = c('shooterPlayerId', 'shootingTeam')) %>%
+  mutate(Goals = Goals / games,
+         xGoals = xGoals / games,
+         shots = shots / games,
+         Difference = Goals - xGoals) %>%
+  filter(games >= 15) %>%
+  left_join(NHL_Logos, by = c('shootingTeam' = 'team_abb')) %>%
+  ungroup()
+
+shooter_summary_top <- shooter_summary %>%
+  arrange(desc(Difference)) %>%
+  mutate(Rank = rank(desc(Difference), ties.method = "first")) %>%
+  select(Rank, shooterName, URL, games, Goals, xGoals, Difference) %>%
+  rename('Player' = 'shooterName',
+         'Team' = 'URL') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c(Goals, xGoals, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Player Goals vs. xGoals Differentials",
+             subtitle = "Ten 10 players as of 12/1/2025 (Minimum 15 Games)") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+shooter_summary_top
+
+gtsave(shooter_summary_top, filename = "shooter_summary_top.png")
+```
+
+```{r}
+goalie_games <- shots %>%
+  group_by(goalieIdForShot, goalieTeam) %>%
+  summarise(games = n_distinct(game_id),
+            shots = n())
+
+goalie_summary <- shots %>%
+  group_by(goalieNameForShot, goalieIdForShot, goalieTeam) %>%
+  summarise(Goals = sum(goal),
+            xGoals = sum(xGoal)) %>%
+  left_join(goalie_games, by = c('goalieIdForShot', 'goalieTeam')) %>%
+  mutate(Goals = Goals / games,
+         xGoals = xGoals / games,
+         shots = shots / games,
+         Difference = Goals - xGoals) %>%
+  filter(games >= 10 & !is.na(goalieNameForShot)) %>%
+  left_join(NHL_Logos, by = c('goalieTeam' = 'team_abb')) %>%
+  ungroup()
+
+goalie_summary_top <- goalie_summary %>%
+  arrange(Difference) %>%
+  mutate(Rank = rank(Difference, ties.method = "first")) %>%
+  select(Rank, goalieNameForShot, URL, games, Goals, xGoals, Difference) %>%
+  rename('Goalie' = 'goalieNameForShot',
+         'Team' = 'URL') %>%
+  head(10) %>%
+  gt() %>%
+  fmt_number(columns = c(Goals, xGoals, Difference),
+             decimals = 2) %>%
+  text_transform(locations = cells_body(columns = Team),
+                 fn = function(x) {
+                   web_image(url = x, height = 40)
+                   }) %>%
+  tab_header(title = "NHL 2025 Goalies Goals vs. xGoals Differentials",
+             subtitle = "Top 10 goalies as of 12/1/2025 (Minimum 10 Games)") %>%
+  cols_align(align = "center") %>%
+  gt_theme_espn()
+
+goalie_summary_top
+
+gtsave(goalie_summary_top, filename = "goalie_summary_top.png")
+```

@@ -1,0 +1,33 @@
+team_abb,Team Name,URL,Logo,team_id
+ANA,Anaheim Ducks,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/ana.png&h=1000&w=1000,,24
+BOS,Boston Bruins,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/bos.png&h=1000&w=1000,,6
+BUF,Buffalo Sabres,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/buf.png&h=1000&w=1000,,7
+CAR,Carolina Hurricanes,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/car.png&h=1000&w=1000,,12
+CBJ,Columbus Blue Jackets,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/cbj.png&h=1000&w=1000,,29
+CGY,Calgary Flames,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/cgy.png&h=1000&w=1000,,20
+CHI,Chicago Blackhawks,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/chi.png&h=1000&w=1000,,16
+COL,Colorado Avalanche,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/col.png&h=1000&w=1000,,21
+DAL,Dallas Stars,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/dal.png&h=1000&w=1000,,25
+DET,Detroit Red Wings,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/det.png&h=1000&w=1000,,17
+EDM,Edmonton Oilers,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/edm.png&h=1000&w=1000,,22
+FLA,Florida Panthers,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/fla.png&h=1000&w=1000,,13
+LAK,Los Angeles Kings,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/la.png&h=1000&w=1000,,26
+MIN,Minnesota Wild,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/min.png&h=1000&w=1000,,30
+MTL,Montreal Canadiens,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/mtl.png&h=1000&w=1000,,8
+NJD,New Jersey Devils,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/nj.png&h=1000&w=1000,,1
+NSH,Nashville Predators,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/nsh.png&h=1000&w=1000,,18
+NYI,New York Islanders,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/nyi.png&h=1000&w=1000,,2
+NYR,New York Rangers,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/nyr.png&h=1000&w=1000,,3
+OTT,Ottawa Senators,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/ott.png&h=1000&w=1000,,9
+PHI,Philadelphia Flyers,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/phi.png&h=1000&w=1000,,4
+PIT,Pittsburgh Penguins,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/pit.png&h=1000&w=1000,,5
+SJS,San Jose Sharks,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/sj.png&h=1000&w=1000,,28
+SEA,Seattle Kraken,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/sea.png&h=1000&w=1000,,55
+STL,St Louis Blues,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/stl.png&h=1000&w=1000,,19
+TBL,Tampa Bay Lightning,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/tb.png&h=1000&w=1000,,14
+TOR,Toronto Maple Leafs,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/tor.png&h=1000&w=1000,,10
+UTA,Utah Mammoth,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/uta.png&h=1000&w=1000,,53
+VAN,Vancouver Canucks,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/van.png&h=1000&w=1000,,23
+VGK,Vegas Golden Knights,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/vgk.png&h=1000&w=1000,,54
+WPG,Winnipeg Jets,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/wpg.png&h=1000&w=1000,,52
+WSH,Washington Capitals,https://a.espncdn.com/combiner/i?img=/i/teamlogos/nhl/500/scoreboard/wsh.png&h=1000&w=1000,,15
